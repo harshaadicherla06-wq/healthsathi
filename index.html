@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f5b">
+<title>HealthSathi — Your Voice Healthcare Companion</title>
+<style>
+:root{--green:#087f5b;--green2:#0ca678;--mint:#e8f7f0;--ink:#17352c;--muted:#64756f;--line:#dce9e3;--bg:#f5faf7;--white:#fff;--orange:#fff3df;--shadow:0 12px 32px rgba(14,72,51,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(120deg,#075c45,#0ca678);color:white;padding:20px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:25px}.brand h1{font-size:21px;margin:0}.brand p{margin:2px 0 0;color:#d8f4e8;font-size:12px}
+.header-right{display:flex;align-items:center;gap:10px}.header-right select{border:1px solid #ffffff66;background:#ffffff18;color:white;border-radius:10px;padding:9px}.header-right option{color:#17352c}
+main{max-width:1120px;margin:26px auto;padding:0 20px 50px}.welcome{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:20px}.welcome h2{font-size:clamp(24px,4vw,34px);margin:0 0 6px}.welcome p{margin:0;color:var(--muted)}.pill{background:var(--mint);color:var(--green);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.card h3{margin:0 0 8px;font-size:18px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px}
+.voice-card{background:linear-gradient(145deg,#effaf4,#fff);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:315px}.mic{width:104px;height:104px;border:0;border-radius:50%;background:var(--green);color:white;font-size:42px;box-shadow:0 0 0 12px #d8f2e5,0 12px 26px #087f5b30;margin:12px 0 18px;transition:.2s}.mic:hover{transform:scale(1.04)}.mic.listening{background:#d9480f;box-shadow:0 0 0 12px #ffe8d9,0 12px 26px #d9480f30;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.07)}}
+.voice-status{font-weight:700;color:var(--green);min-height:24px}.heard{background:white;border:1px dashed #b7d9c8;border-radius:12px;padding:10px 12px;width:100%;min-height:44px;color:#52665e;font-size:13px;margin-top:12px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.quick button{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;text-align:left;color:var(--ink);font-weight:700;min-height:86px}.quick button span{display:block;font-size:23px;margin-bottom:6px}.quick button:hover{border-color:var(--green);background:#f3fbf6}
+.section{margin-top:18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.section-head h3{margin:0}.small{font-size:12px;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tool{border:1px solid var(--line);border-radius:16px;padding:17px;background:white}.tool .emoji{font-size:25px}.tool h4{margin:8px 0 5px}.tool p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+form{display:grid;gap:10px}label{font-size:12px;font-weight:700;color:#466158}input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}.btn{border:0;background:var(--green);color:white;padding:11px 15px;border-radius:10px;font-weight:700}.btn.secondary{background:var(--mint);color:var(--green)}.btn.ghost{background:#f1f5f2;color:#35564a}.btn:disabled{opacity:.5;cursor:not-allowed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}.item strong{display:block;font-size:13px}.item small{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:10px 0}
+.notice{background:var(--orange);border:1px solid #ffe1ad;border-radius:13px;padding:13px;color:#77501b;font-size:12px;line-height:1.5;margin-top:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.modal{position:fixed;inset:0;background:#10291f88;display:none;place-items:center;padding:20px;z-index:5}.modal.show{display:grid}.modalbox{max-width:470px;width:100%;background:white;border-radius:18px;padding:22px;box-shadow:var(--shadow)}.modalbox h3{margin-top:0}.close{float:right;border:0;background:#edf5f0;border-radius:8px;padding:6px 10px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.card{padding:18px}.header-right{width:100%}.header-right select{flex:1}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">✚</div><div><h1>HealthSathi</h1><p>Your voice-based healthcare companion</p></div></div>
+  <div class="header-right"><label for="language" style="color:white">Language</label><select id="language" aria-label="Choose language"><option value="en-IN">English</option><option value="te-IN">తెలుగు (Telugu)</option><option value="hi-IN">हिन्दी (Hindi)</option></select></div>
+</header>
+<main>
+  <div class="welcome"><div><h2 id="greeting">Namaste! How can I help you today?</h2><p>Speak naturally in your preferred language. You can also use the buttons below.</p></div><div class="pill">● DEMO PROTOTYPE</div></div>
+  <div class="grid">
+    <section class="card voice-card">
+      <h3>Talk to HealthSathi</h3><p class="sub">Tap the microphone and say what you need.</p>
+      <button class="mic" id="micBtn" aria-label="Start voice input">🎙️</button>
+      <div class="voice-status" id="voiceStatus">Tap to start speaking</div>
+      <div class="heard" id="heardText">Your recognized words will appear here.</div>
+      <p class="small" style="margin:10px 0 0">Voice recognition works best in Chrome with microphone permission and an internet connection.</p>
+    </section>
+    <section class="card">
+      <h3>What would you like to do?</h3><p class="sub">Choose a service or ask by voice.</p>
+      <div class="quick">
+        <button data-action="appointment"><span>🩺</span>Book appointment</button>
+        <button data-action="reminder"><span>⏰</span>Medicine reminder</button>
+        <button data-action="hospital"><span>🏥</span>Find a hospital</button>
+        <button data-action="prescription"><span>📋</span>Prescription help</button>
+      </div>
+      <div class="notice"><strong>Health and safety:</strong> HealthSathi is a demonstration assistant, not a doctor. It cannot diagnose illness or prescribe medicines. For a medical emergency in India, call 112 or seek immediate local emergency care.</div>
+    </section>
+  </div>
+
+  <section class="section card" id="servicePanel">
+    <div class="section-head"><h3 id="panelTitle">Your healthcare tools</h3><span class="small">Interactive demo</span></div>
+    <div id="panelBody" class="sub">Select a service above to get started. Sample data is used; no real appointment is booked.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h3>Your reminders</h3><span class="small">Saved on this device</span></div>
+    <div class="card"><div id="reminderList" class="list"><div class="empty">No reminders yet. Add one using the Medicine reminder option.</div></div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><h3>Demo services</h3><span class="small">Sample information only</span></div>
+    <div class="tools">
+      <div class="tool"><div class="emoji">🩺</div><h4>Appointment requests</h4><p>Enter a name, preferred date and specialty. The prototype shows a simulated confirmation.</p></div>
+      <div class="tool"><div class="emoji">🔔</div><h4>Medicine reminders</h4><p>Save a reminder locally and view it on this device. Browser notifications are optional.</p></div>
+      <div class="tool"><div class="emoji">📍</div><h4>Hospital information</h4><p>See example hospital entries. Verify real locations and availability independently.</p></div>
+    </div>
+  </section>
+</main>
+<footer>HealthSathi prototype • Built for demonstration • Protect your personal health information</footer>
+
+<div class="modal" id="responseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modalbox"><button class="close" id="closeModal">✕</button><h3 id="modalTitle">HealthSathi</h3><p id="modalText"></p><button class="btn" id="speakAgain">🔊 Hear response</button></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const lang = $('language');
+const copy = {
+ 'en-IN': {welcome:'Namaste! How can I help you today?', listening:'Listening… Speak now.', ready:'Tap to start speaking', appointment:'I can help you prepare an appointment request. Please enter the details below.', reminder:'Let us create a medicine reminder. Please enter the medicine name and time.', hospital:'Here are example hospital listings. Please verify the address and availability before travelling.', prescription:'I can help explain general prescription terms, but I cannot change doses or recommend medicines. Please ask your pharmacist or doctor about your prescription.', confirm:'I heard: ', repeat:'Sorry, I did not catch that. Please try again in a quieter place or type your request.'},
+ 'te-IN': {welcome:'నమస్కారం! ఈ రోజు నేను మీకు ఎలా సహాయం చేయగలను?', listening:'వింటున్నాను… ఇప్పుడు మాట్లాడండి.', ready:'మాట్లాడటానికి నొక్కండి', appointment:'డాక్టర్ అపాయింట్‌మెంట్ అభ్యర్థన వివరాలను నమోదు చేయండి.', reminder:'మందు పేరు మరియు సమయాన్ని నమోదు చేసి రిమైండర్ సృష్టించండి.', hospital:'ఇవి నమూనా ఆసుపత్రి వివరాలు. వెళ్లే ముందు చిరునామా, అందుబాటును నిర్ధారించండి.', prescription:'ప్రిస్క్రిప్షన్‌లోని సాధారణ పదాలను వివరించగలను. మందుల మోతాదును మార్చలేను. మీ డాక్టర్ లేదా ఫార్మసిస్ట్‌ను సంప్రదించండి.', confirm:'నేను ఇలా విన్నాను: ', repeat:'క్షమించండి, స్పష్టంగా వినలేకపోయాను. మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.'},
+ 'hi-IN': {welcome:'नमस्ते! आज मैं आपकी कैसे मदद कर सकता हूँ?', listening:'सुन रहा हूँ… अब बोलिए।', ready:'बोलने के लिए टैप करें', appointment:'डॉक्टर अपॉइंटमेंट अनुरोध के लिए नीचे जानकारी भरें।', reminder:'दवा का नाम और समय भरकर रिमाइंडर बनाएँ।', hospital:'ये अस्पताल के उदाहरण हैं। जाने से पहले पता और उपलब्धता की पुष्टि करें।', prescription:'मैं सामान्य शब्द समझा सकता हूँ, लेकिन दवा या खुराक नहीं बदल सकता। डॉक्टर या फार्मासिस्ट से पूछें।', confirm:'मैंने यह सुना: ', repeat:'माफ़ कीजिए, समझ नहीं पाया। फिर से बोलें या टाइप करें।'}
+};
+function say(text){$('modalTitle').textContent='HealthSathi';$('modalText').textContent=text;$('responseModal').classList.add('show');speak(text)}
+function speak(text){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang.value;window.speechSynthesis.speak(u)}
+$('closeModal').onclick=()=>$('responseModal').classList.remove('show');
+$('speakAgain').onclick=()=>speak($('modalText').textContent);
+lang.onchange=()=>{$('greeting').textContent=copy[lang.value].welcome;$('voiceStatus').textContent=copy[lang.value].ready;};
+function showPanel(title,html){$('panelTitle').textContent=title;$('panelBody').innerHTML=html;$('servicePanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function appointment(){showPanel('Doctor appointment request',`
+<form id="appointmentForm"><div class="two"><div><label>Your name</label><input required name="name" placeholder="Enter your name"></div><div><label>Specialty</label><select name="specialty"><option>General physician</option><option>Paediatrics</option><option>Dermatology</option><option>Cardiology</option><option>Other</option></select></div></div><div class="two"><div><label>Preferred date</label><input required type="date" name="date" min="${new Date().toISOString().slice(0,10)}"></div><div><label>Preferred time</label><select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div></div><button class="btn">Preview request</button><p class="small">Demo only: this does not contact a clinic or book a real appointment.</p></form>`);
+$('appointmentForm').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);say(`Demo request prepared for ${d.get('name')}, ${d.get('specialty')}, on ${d.get('date')} in the ${d.get('time')}. No real appointment has been booked.`)}}
+function reminder(){showPanel('Create a medicine reminder',`
+<form id="reminderForm"><div><label>Reminder title or medicine name</label><input required name="medicine" placeholder="Example: My prescribed medicine"></div><div class="two"><div><label>Time</label><input required type="time" name="time" value="08:00"></div><div><label>Frequency</label><select name="frequency"><option>Daily</option><option>One time</option></select></div></div><button class="btn">Save reminder</button><p class="small">Use only the schedule given by your healthcare professional.</p></form>`);
+$('reminderForm').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);const arr=JSON.parse(localStorage.getItem('hs_reminders')||'[]');arr.push({id:Date.now(),medicine:d.get('medicine'),time:d.get('time'),frequency:d.get('frequency')});localStorage.setItem('hs_reminders',JSON.stringify(arr));renderReminders();say(`Your demo reminder for ${d.get('medicine')} at ${d.get('time')} has been saved on this device.`)}}
+function hospital(){showPanel('Example nearby healthcare services',`<div class="list"><div class="item"><div><strong>City General Hospital — Sample listing</strong><small>Example multi-specialty hospital • Verify local details</small></div><span>🏥</span></div><div class="item"><div><strong>Community Health Centre — Sample listing</strong><small>Example public healthcare centre • Verify services</small></div><span>➕</span></div><div class="item"><div><strong>Primary Health Centre — Sample listing</strong><small>Example primary care facility • Verify opening hours</small></div><span>🩺</span></div></div><p class="small">These are fictional example entries, not live search results. For emergencies in India, call 112.</p>`)}
+function prescription(){showPanel('Prescription information helper',`<form id="prescriptionForm"><label>Type a word or instruction you want explained</label><textarea name="term" required placeholder="Example: Take after food"></textarea><button class="btn">Explain general meaning</button><p class="small">Do not enter personal identifiers or upload private medical records.</p></form>`);$('prescriptionForm').onsubmit=e=>{e.preventDefault();const term=new FormData(e.target).get('term').toLowerCase();let msg='Prescription instructions vary. Please confirm the exact meaning with your doctor or pharmacist before taking medicine.';if(term.includes('after food'))msg='"After food" generally means after eating a meal. Follow the exact timing and instructions given by your prescriber; ask your pharmacist if unsure.';else if(term.includes('before food'))msg='"Before food" generally means before a meal. The exact timing depends on the medicine, so confirm with your prescriber or pharmacist.';say(msg)}}
+const actions={appointment,reminder,hospital,prescription};
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>actions[b.dataset.action]());
+function renderReminders(){const arr=JSON.parse(localStorage.getItem('hs_reminders')||'[]');$('reminderList').innerHTML=arr.length?arr.map(r=>`<div class="item"><div><strong>${escapeHtml(r.medicine)}</strong><small>${escapeHtml(r.time)} • ${escapeHtml(r.frequency)}</small></div><button class="btn ghost" onclick="deleteReminder(${r.id})">Delete</button></div>`).join(''):'<div class="empty">No reminders yet. Add one using the Medicine reminder option.</div>'}
+function deleteReminder(id){const arr=JSON.parse(localStorage.getItem('hs_reminders')||'[]').filter(r=>r.id!==id);localStorage.setItem('hs_reminders',JSON.stringify(arr));renderReminders()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderReminders();
+function handleTranscript(text){$('heardText').textContent=text;const t=text.toLowerCase();let key='';if(/appointment|doctor|book|అపాయింట్|डॉक्टर|अपॉइंट/.test(t))key='appointment';else if(/remind|medicine|tablet|మందు|రిమైండర్|दवा|याद/.test(t))key='reminder';else if(/hospital|clinic|nearby|ఆసుపత్రి|హాస్పిటల్|अस्पताल/.test(t))key='hospital';else if(/prescription|explain|ప్రిస్క్రిప్షన్|पर्ची/.test(t))key='prescription';if(key){actions[key]();say(copy[lang.value].confirm+text+'. I opened the matching section. Please review the details on screen.')}else say(copy[lang.value].repeat)}
+let recognition=null,listening=false;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){recognition=new SpeechRecognition();recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onresult=e=>handleTranscript(e.results[0][0].transcript);recognition.onerror=()=>say(copy[lang.value].repeat);recognition.onend=()=>{listening=false;$('micBtn').classList.remove('listening');$('voiceStatus').textContent=copy[lang.value].ready}}
+$('micBtn').onclick=()=>{if(!recognition){say('Voice recognition is not available in this browser. Please open this app in Google Chrome or use the service buttons.');return}if(listening){recognition.stop();return}recognition.lang=lang.value;try{recognition.start();listening=true;$('micBtn').classList.add('listening');$('voiceStatus').textContent=copy[lang.value].listening;$('heardText').textContent='Listening for your request…'}catch(e){say('The microphone could not start. Check browser microphone permission and try again.')}}
+</script>
+</body></html>
